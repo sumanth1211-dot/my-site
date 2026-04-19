@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 72" role="img" aria-label="Sumanth Kambhammettu — mark and wordmark">
+  <title>Sumanth Kambhammettu</title>
+  <defs>
+    <style><![CDATA[
+      @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&family=DM+Sans:wght@300;400&display=swap');
+      .t  { fill: #07070F; }
+      .d  { fill: #6B6558; }
+      .a  { fill: #B8963E; }
+      .s1 { fill: none; stroke: #B8963E; stroke-width: 1.5; stroke-linejoin: miter; }
+      .s2 { fill: none; stroke: #B8963E; stroke-width: 0.75; stroke-linejoin: miter; stroke-opacity: 0.45; }
+      @media (prefers-color-scheme: dark) {
+        .t { fill: #EDE8DD; }
+        .d { fill: #8A857A; }
+      }
+    ]]></style>
+  </defs>
+
+  <!-- ── MARK: nested diamonds + centre dot ── -->
+  <polygon class="s1" points="36,10 62,36 36,62 10,36"/>
+  <polygon class="s2" points="36,20 52,36 36,52 20,36"/>
+  <circle  class="a"  cx="36" cy="36" r="2.5"/>
+
+  <!-- ── SEPARATOR ── -->
+  <line x1="80" y1="14" x2="80" y2="58"
+        stroke="#B8963E" stroke-width="0.75" stroke-opacity="0.28"/>
+
+  <!-- ── WORDMARK ── -->
+  <!-- First name: small tracked caps -->
+  <text x="93" y="26" class="d"
+        font-family="'DM Sans', system-ui, sans-serif"
+        font-size="9.5" font-weight="400" letter-spacing="4.5">SUMANTH</text>
+
+  <!-- Last name: larger, light weight -->
+  <text x="93" y="44" class="t"
+        font-family="'DM Sans', system-ui, sans-serif"
+        font-size="17" font-weight="300" letter-spacing="1.5">KAMBHAMMETTU</text>
+
+  <!-- Subtitle: italic serif -->
+  <text x="93" y="59" class="d"
+        font-family="'Cormorant Garamond', Georgia, serif"
+        font-style="italic"
+        font-size="11.5" font-weight="300" letter-spacing="0.3">Life Sciences · Commercial Strategy · APAC</text>
+</svg>

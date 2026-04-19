@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logo Showcase — Sumanth Kambhammettu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --page-bg:    #EDEAE4;
+      --card-light: #FFFFFF;
+      --card-dark:  #07070F;
+      --ink:        #1A1814;
+      --ink-dim:    #7A7568;
+      --gold:       #B8963E;
+      --border:     rgba(0,0,0,0.1);
+      --font-d:     'Cormorant Garamond', Georgia, serif;
+      --font-b:     'DM Sans', system-ui, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-b);
+      background: var(--page-bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 60px);
+    }
+
+    /* ── HEADER ── */
+    .header {
+      margin-bottom: clamp(48px, 6vw, 72px);
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header__brand {
+      font-family: var(--font-d);
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .header__meta {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── LOGO SECTION ── */
+    .logo-section {
+      margin-bottom: clamp(48px, 6vw, 72px);
+    }
+
+    .logo-section + .logo-section {
+      padding-top: clamp(40px, 5vw, 64px);
+      border-top: 1px solid var(--border);
+    }
+
+    .logo-section__header {
+      margin-bottom: 28px;
+    }
+
+    .logo-section__number {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .logo-section__title {
+      font-family: var(--font-d);
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* ── PREVIEW GRID ── */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .preview-grid { grid-template-columns: 1fr; }
+    }
+
+    .preview-card {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .preview-card__label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-card__label::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .preview-card--light .preview-card__label {
+      background: #E8E4DC;
+      color: #7A7568;
+    }
+
+    .preview-card--light .preview-card__label::before {
+      background: #C0BAB0;
+    }
+
+    .preview-card--dark .preview-card__label {
+      background: #0F0F1C;
+      color: #4A4560;
+    }
+
+    .preview-card--dark .preview-card__label::before {
+      background: #B8963E;
+    }
+
+    .preview-card__canvas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 48px);
+      min-height: 140px;
+    }
+
+    .preview-card--light .preview-card__canvas {
+      background: var(--card-light);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+    }
+
+    .preview-card--dark .preview-card__canvas {
+      background: var(--card-dark);
+    }
+
+    /* ── SVG SIZING ── */
+    .preview-card svg {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+    }
+
+    /* ── DARK PREVIEW OVERRIDES ── */
+    /* These override the SVG's internal light-mode fill classes */
+    .dark-version .t { fill: #EDE8DD !important; }
+    .dark-version .d { fill: #8A857A !important; }
+
+    /* ── USAGE NOTES ── */
+    .usage-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .usage-chip {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      background: rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 2px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: clamp(48px, 6vw, 72px);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer span {
+      font-size: 11px;
+      color: var(--ink-dim);
+    }
+
+    .footer .gold { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <span class="header__brand">Sumanth Kambhammettu</span>
+    <span class="header__meta">Brand Identity · Logo Showcase</span>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       LOGO 1: MARK + WORDMARK
+  ══════════════════════════════════════ -->
+  <section class="logo-section">
+    <div class="logo-section__header">
+      <span class="logo-section__number">Logo 01</span>
+      <h2 class="logo-section__title">Mark + Wordmark — Nested Diamond</h2>
+    </div>
+
+    <div class="preview-grid">
+
+      <!-- Light background -->
+      <div class="preview-card preview-card--light">
+        <div class="preview-card__label">On light</div>
+        <div class="preview-card__canvas">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 72" role="img" aria-label="Sumanth Kambhammettu logo V1 on light background">
+            <defs>
+              <style>
+                .t  { fill: #07070F; }
+                .d  { fill: #6B6558; }
+                .a  { fill: #B8963E; }
+                .s1 { fill: none; stroke: #B8963E; stroke-width: 1.5; stroke-linejoin: miter; }
+                .s2 { fill: none; stroke: #B8963E; stroke-width: 0.75; stroke-linejoin: miter; stroke-opacity: 0.45; }
+              </style>
+            </defs>
+            <polygon class="s1" points="36,10 62,36 36,62 10,36"/>
+            <polygon class="s2" points="36,20 52,36 36,52 20,36"/>
+            <circle  class="a"  cx="36" cy="36" r="2.5"/>
+            <line x1="80" y1="14" x2="80" y2="58" stroke="#B8963E" stroke-width="0.75" stroke-opacity="0.28"/>
+            <text x="93" y="26" class="d" font-family="'DM Sans', system-ui, sans-serif" font-size="9.5" font-weight="400" letter-spacing="4.5">SUMANTH</text>
+            <text x="93" y="44" class="t" font-family="'DM Sans', system-ui, sans-serif" font-size="17" font-weight="300" letter-spacing="1.5">KAMBHAMMETTU</text>
+            <text x="93" y="59" class="d" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="11.5" font-weight="300" letter-spacing="0.3">Life Sciences · Commercial Strategy · APAC</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Dark background -->
+      <div class="preview-card preview-card--dark">
+        <div class="preview-card__label">On dark</div>
+        <div class="preview-card__canvas dark-version">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 72" role="img" aria-label="Sumanth Kambhammettu logo V1 on dark background">
+            <defs>
+              <style>
+                .t  { fill: #07070F; }
+                .d  { fill: #6B6558; }
+                .a  { fill: #B8963E; }
+                .s1 { fill: none; stroke: #B8963E; stroke-width: 1.5; stroke-linejoin: miter; }
+                .s2 { fill: none; stroke: #B8963E; stroke-width: 0.75; stroke-linejoin: miter; stroke-opacity: 0.45; }
+              </style>
+            </defs>
+            <polygon class="s1" points="36,10 62,36 36,62 10,36"/>
+            <polygon class="s2" points="36,20 52,36 36,52 20,36"/>
+            <circle  class="a"  cx="36" cy="36" r="2.5"/>
+            <line x1="80" y1="14" x2="80" y2="58" stroke="#B8963E" stroke-width="0.75" stroke-opacity="0.28"/>
+            <text x="93" y="26" class="d" font-family="'DM Sans', system-ui, sans-serif" font-size="9.5" font-weight="400" letter-spacing="4.5">SUMANTH</text>
+            <text x="93" y="44" class="t" font-family="'DM Sans', system-ui, sans-serif" font-size="17" font-weight="300" letter-spacing="1.5">KAMBHAMMETTU</text>
+            <text x="93" y="59" class="d" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="11.5" font-weight="300" letter-spacing="0.3">Life Sciences · Commercial Strategy · APAC</text>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+    <div class="usage-row">
+      <span class="usage-chip">Email signatures</span>
+      <span class="usage-chip">Document headers</span>
+      <span class="usage-chip">Presentation covers</span>
+      <span class="usage-chip">Website header</span>
+      <span class="usage-chip">Business cards</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       LOGO 2: TYPOGRAPHIC
+  ══════════════════════════════════════ -->
+  <section class="logo-section">
+    <div class="logo-section__header">
+      <span class="logo-section__number">Logo 02</span>
+      <h2 class="logo-section__title">Typographic — Display Serif Wordmark</h2>
+    </div>
+
+    <div class="preview-grid">
+
+      <!-- Light background -->
+      <div class="preview-card preview-card--light">
+        <div class="preview-card__label">On light</div>
+        <div class="preview-card__canvas">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 96" role="img" aria-label="Sumanth Kambhammettu logo V2 on light background">
+            <defs>
+              <style>
+                .t { fill: #07070F; }
+                .d { fill: #6B6558; }
+                .a { fill: #B8963E; }
+              </style>
+            </defs>
+            <text x="190" y="22" text-anchor="middle" class="d" font-family="'DM Sans', system-ui, sans-serif" font-size="10" font-weight="400" letter-spacing="6.5">SUMANTH</text>
+            <text x="190" y="58" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="38" font-weight="400" letter-spacing="3.5">
+              <tspan class="a">K</tspan><tspan class="t">AMBHAMMETTU</tspan>
+            </text>
+            <line x1="42" y1="67" x2="338" y2="67" stroke="#B8963E" stroke-width="0.75" stroke-opacity="0.45"/>
+            <text x="190" y="82" text-anchor="middle" class="d" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="11" font-weight="300" letter-spacing="0.4">Life Sciences · Commercial Strategy · APAC</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Dark background -->
+      <div class="preview-card preview-card--dark">
+        <div class="preview-card__label">On dark</div>
+        <div class="preview-card__canvas dark-version">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 96" role="img" aria-label="Sumanth Kambhammettu logo V2 on dark background">
+            <defs>
+              <style>
+                .t { fill: #07070F; }
+                .d { fill: #6B6558; }
+                .a { fill: #B8963E; }
+              </style>
+            </defs>
+            <text x="190" y="22" text-anchor="middle" class="d" font-family="'DM Sans', system-ui, sans-serif" font-size="10" font-weight="400" letter-spacing="6.5">SUMANTH</text>
+            <text x="190" y="58" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="38" font-weight="400" letter-spacing="3.5">
+              <tspan class="a">K</tspan><tspan class="t">AMBHAMMETTU</tspan>
+            </text>
+            <line x1="42" y1="67" x2="338" y2="67" stroke="#B8963E" stroke-width="0.75" stroke-opacity="0.45"/>
+            <text x="190" y="82" text-anchor="middle" class="d" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="11" font-weight="300" letter-spacing="0.4">Life Sciences · Commercial Strategy · APAC</text>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+    <div class="usage-row">
+      <span class="usage-chip">Profile / bio pages</span>
+      <span class="usage-chip">Proposal covers</span>
+      <span class="usage-chip">Speaking engagements</span>
+      <span class="usage-chip">Social media header</span>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <span>Sumanth Kambhammettu — Brand Identity 2026</span>
+    <span class="gold">Life Sciences · Commercial Strategy · APAC</span>
+  </footer>
+
+</body>
+</html>
